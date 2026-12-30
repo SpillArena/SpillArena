@@ -8,6 +8,19 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
     {
         date: '30-12-2026',
+        title: 'Smoother movement, clearer glass and a shorter page on phones',
+        release: '1.24.0',
+        changes: [
+            'Movement is smoother: games glide into place when you filter, and windows, pages and light or dark mode fade over. If your device asks for less motion, this is off',
+            'On phones, games are now a compact list and the shortcuts swipe sideways, so the front page is less than half as long',
+            'Game cards are simpler, with a clear play button',
+            'The glass is clearer, bends what is behind it in Chrome and Edge, and has one thin line of light along the edge',
+            'The search field and the settings button are easier to see in light mode',
+            'If your device asks for less transparency, the glass is now frosted instead of solid',
+        ],
+    },
+    {
+        date: '30-12-2026',
         title: 'Liquid glass, and a quicker way back into your games',
         release: '1.23.0',
         changes: [
