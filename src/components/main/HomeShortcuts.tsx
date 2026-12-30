@@ -53,8 +53,9 @@ export default function HomeShortcuts({ username, onPlay }: { username: string |
     [t(`lobby.daily.${state}`), streak > 1 && t('lobby.daily.streak', { count: streak })].filter(Boolean).join('. ')
 
   const shortcut = (game: Game, note: string, hash = '', done = false) => <li key={game.id}>
-    <a className="shortcut" href={game.liveUrl + hash} data-done={done || undefined}
+    <a className="shortcut glass" href={game.liveUrl + hash} data-done={done || undefined}
       onClick={event => { if (game.beta || party.view) { event.preventDefault(); onPlay(game) } }}>
+      <img className="shortcut-light" src={gameIcon(game)} alt="" />
       <img src={gameIcon(game)} alt="" width={52} height={52} />
       <span className="shortcut-text"><strong>{game.title}</strong><span>{note}</span></span>
       {done ? <Check size={18} aria-hidden="true" /> : <ArrowUpRight size={18} aria-hidden="true" />}
