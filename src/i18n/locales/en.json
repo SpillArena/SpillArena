@@ -58,6 +58,10 @@
         "title": "Your party",
         "body": "The code of the party you are in, in this tab only, so you rejoin it if you reload the page."
       },
+      "recent": {
+        "title": "The games you opened last",
+        "body": "Which games you opened and when, so the front page can show them under “Keep playing”."
+      },
       "choice": {
         "title": "Your answer to this question",
         "body": "Whether you said yes or no, so we don't ask again. This is saved even if you decline."
@@ -720,7 +724,22 @@
     "privacyLink": "Privacy",
     "termsLink": "Terms",
     "faqLink": "FAQ",
-    "contactLink": "Contact"
+    "contactLink": "Contact",
+    "playersUpTo": "Up to {{max}} players",
+    "recent": {
+      "title": "Keep playing",
+      "opened_zero": "Last played today",
+      "opened_one": "Last played yesterday",
+      "opened_other": "Last played {{count}} days ago"
+    },
+    "daily": {
+      "title": "Today’s challenges",
+      "new": "Not played today",
+      "started": "You’ve started",
+      "done": "Done for today",
+      "streak_one": "{{count}} day in a row",
+      "streak_other": "{{count}} days in a row"
+    }
   },
   "profile": {
     "backToGames": "Back to games",

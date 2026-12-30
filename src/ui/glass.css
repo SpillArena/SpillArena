@@ -1,0 +1,60 @@
+/*
+ * Liquid glass: the material for everything that floats above the games.
+ *
+ * Use it for the layer you steer with (header, filters, the spotlight caption, dialogs, menus).
+ * Game cards, forms and running text stay solid: glass needs something to float over, and
+ * glass on glass turns to fog.
+ *
+ * .glass       floating chrome. The blur sits on ::before so the element does not become the
+ *              containing block for fixed children. useLens() adds the bent rim through --lens.
+ *              Loaded before lobby.css, so a sticky bar there can override position: relative.
+ * dialogs etc. thicker glass, set directly on the element because it scrolls its own content.
+ */
+:root {
+  --glass-fill: light-dark(color-mix(in srgb, #fffdf9 66%, transparent), color-mix(in srgb, #1d1925 62%, transparent));
+  --glass-thick: light-dark(color-mix(in srgb, #fffdf9 84%, transparent), color-mix(in srgb, #211d29 82%, transparent));
+  /* what sits on glass: a brighter patch, never another blur */
+  --glass-raised: light-dark(#ffffff8c, #ffffff17);
+  --glass-blur: blur(4px) saturate(1.7);
+  --glass-rim:
+    inset 0 1px 1px light-dark(#fffffff2, #ffffff59),
+    inset 1px 0 1px light-dark(#ffffff99, #ffffff24),
+    inset 0 -1px 1px light-dark(#ffffff80, #ffffff1f),
+    0 0 0 1px light-dark(#2923351a, #ffffff29);
+  --glass-shadow: 0 10px 30px -10px light-dark(#29233547, #000000a6);
+}
+
+.glass { position: relative; isolation: isolate; box-shadow: var(--glass-rim), var(--glass-shadow); }
+.glass::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur) var(--lens,);
+}
+.lens-defs { position: absolute; width: 0; height: 0; }
+
+.sa-dialog, .spotlight, .sa-select-menu, .install-prompt {
+  border: 0; background: var(--glass-thick);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+  box-shadow: var(--glass-rim), 0 30px 90px -20px light-dark(#29233566, #000000cc);
+}
+.sa-dialog::backdrop, .spotlight::backdrop { background: light-dark(#17112138, #0b080f80); }
+
+/* Labels on a poster: always dark glass, so white text reads on the yellow poster too. */
+.beta-badge, .art-arrow {
+  background: #15101fb8; color: #fff; border: 0;
+  -webkit-backdrop-filter: blur(6px) saturate(1.6);
+  backdrop-filter: blur(6px) saturate(1.6);
+  box-shadow: inset 0 1px 1px #ffffff59, inset 0 -1px 1px #ffffff1a;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-fill: var(--card); --glass-thick: var(--card); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --glass-fill: var(--card); --glass-thick: var(--card); --glass-raised: var(--paper); --glass-rim: 0 0 0 1px var(--muted); }
+  .glass::before, .sa-dialog, .spotlight, .sa-select-menu, .install-prompt, .beta-badge, .art-arrow { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .beta-badge, .art-arrow { background: #15101f; }
+  .hero-light { display: none; }
+}

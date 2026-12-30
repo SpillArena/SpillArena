@@ -1,4 +1,5 @@
 import { hasConsent as domainHasConsent } from '../account'
+import { RECENT_KEY } from './returning'
 export type ConsentStatus = 'accepted' | 'declined' | null
 
 export const CONSENT_KEY = 'cookie-consent'
@@ -22,6 +23,8 @@ export const STORAGE_ITEMS = [
     { id: 'settings', keys: ['theme', 'accent', 'lang', 'spillarena:install-dismissed'], necessary: false },
     // spillarena.party: koden til selskapet i denne fanen (sessionStorage, src/party/PartyProvider.tsx), lagres bare etter et ja
     { id: 'party', keys: ['spillarena.party'], necessary: false },
+    // når hvert spill sist ble åpnet, til «Fortsett å spille» (src/lib/returning.ts); hører til delen «Fremgang og resultater»
+    { id: 'recent', keys: [RECENT_KEY], necessary: false },
     { id: 'choice', keys: [CONSENT_KEY], necessary: true },
 ] as const
 

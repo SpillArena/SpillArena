@@ -1,4 +1,7 @@
-/** Public catalogue of release settings; independent of account/profile permissions. */
+/**
+ * Public catalogue of release settings; independent of account/profile permissions.
+ * The database decides. These show until its answer arrives, so keep them in step with what is live.
+ */
 export const GAME_DEFAULTS = [
   ['fleetbot', 'FleetBot', 'available', false],
   ['hangbot', 'HangBot', 'available', false],
@@ -6,11 +9,11 @@ export const GAME_DEFAULTS = [
   ['atlasmaster', 'AtlasMaster', 'available', false],
   ['proportionpanic', 'Proportion Panic', 'available', false],
   ['pixelpanic', 'Pixel Panic', 'available', false],
-  ['erashuffle', 'EraShuffle', 'available', true],
+  ['erashuffle', 'EraShuffle', 'available', false],
   ['melodyrush', 'MelodyRush', 'available', false],
-  ['hitline', 'Hitline', 'coming_soon', true],
+  ['hitline', 'Hitline', 'available', true],
   ['sipzone', 'SipZone', 'available', true],
-  ['cracked', 'Cracked', 'coming_soon', false],
+  ['cracked', 'Cracked', 'available', false],
 ].map(([game, title, availability, beta]) => ({ game, title, availability, beta }))
 
 export const AVAILABILITIES = ['available', 'coming_soon', 'unavailable']

@@ -42,13 +42,18 @@ async function fixture() {
   return { sql, env, request, token }
 }
 
-test('migration preserves release defaults and public response contains only catalogue settings', async () => {
+test('migrated settings win over the code defaults, and public response contains only catalogue settings', async () => {
   const { env } = await fixture()
   const response = await publicSettings({ env })
   assert.equal(response.headers.get('Cache-Control'), 'no-store')
-  assert.deepEqual((await response.json()).games, GAME_DEFAULTS)
-  assert.equal(GAME_DEFAULTS.find(item => item.game === 'hitline').availability, 'coming_soon')
-  assert.equal(GAME_DEFAULTS.find(item => item.game === 'cracked').availability, 'coming_soon')
+  const { games } = await response.json()
+  assert.deepEqual(games.map(Object.keys), GAME_DEFAULTS.map(Object.keys))
+  assert.deepEqual(games.map(({ game, title }) => ({ game, title })), GAME_DEFAULTS.map(({ game, title }) => ({ game, title })))
+  // migration 0016 stores these two as coming soon; the defaults say what is live today
+  for (const game of ['hitline', 'cracked']) {
+    assert.equal(games.find(item => item.game === game).availability, 'coming_soon')
+    assert.equal(GAME_DEFAULTS.find(item => item.game === game).availability, 'available')
+  }
 })
 
 test('read and write require the PIN-issued admin token, including current admin flag', async () => {
