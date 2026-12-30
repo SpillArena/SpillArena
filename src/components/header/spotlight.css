@@ -1,17 +1,17 @@
 /* Spotlight-søket i headeren, se SpotlightSearch.tsx. */
 
-.header-search { flex: 0 1 300px; min-width: 0; }
+.header-search { min-width: 0; }
 
 .spotlight-trigger {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 8px 0 14px;
-  border: 0; border-radius: 999px; background: var(--glass-raised); color: var(--ink);
+  border: 0; border-radius: 999px; background: var(--glass-raised); box-shadow: var(--glass-control-edge); color: var(--ink);
   font-size: 13px; font-weight: 600; text-align: left;
 }
 @media (hover: hover) { .spotlight-trigger:hover { background: var(--accent-soft); } }
 .spotlight-trigger-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .spotlight kbd, .spotlight-trigger kbd {
-  font-family: var(--font-sans); font-size: 11px; font-weight: 650; line-height: 1; color: var(--muted);
+  font-family: var(--font-sans); font-size: 11px; font-weight: 650; line-height: 1; color: var(--ink);
   border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 4px 6px; background: var(--paper);
 }
 
@@ -52,10 +52,9 @@
 
 @media (max-width: 720px) {
   /* bare ikonet: plassen går til konto og innstillinger */
-  .header-search { flex: 0 0 auto; margin-left: auto; }
+  .header-search { flex: 0 0 auto; }
   .spotlight-trigger { width: 44px; padding: 0; justify-content: center; border-radius: 50%; }
   .spotlight-trigger-label, .spotlight-trigger kbd { display: none; }
-  .header-search + .header-actions { margin-left: 0; }
   .spotlight { margin-top: 16px; max-height: calc(100dvh - 32px); }
   .spotlight-esc, .spotlight-hints { display: none; }
   .spotlight-cancel { display: block; }
