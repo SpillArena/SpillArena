@@ -140,6 +140,16 @@ const catalogue: Game[] = [
         color: "bg-amber-600",
         githubUrl: "https://github.com/SpillArena/Cracked",
         liveUrl: "https://spillarena.no/cracked/",
+    },
+    {
+        id: 12,
+        title: "ChainRoll",
+        category: "strategy",
+        descriptionKey: "chainRollDescription",
+        icon: "Waypoints",
+        color: "bg-teal-800",
+        githubUrl: "https://github.com/SpillArena/ChainRoll",
+        liveUrl: "https://spillarena.no/chainroll/",
     }
 ];
 
@@ -163,4 +173,5 @@ export const GAME_TITLES: Record<GameId, string> = {
     hitline: "Hitline",
     sipzone: "SipZone",
     cracked: "Cracked",
+    chainroll: "ChainRoll",
 };

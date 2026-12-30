@@ -627,6 +627,7 @@ export const RESERVED_NAMES: readonly string[] = [
   'bot',
   'channel',
   'cracked',
+  'chainroll',
   'deleted',
   'era-shuffle',
   'erashuffle',

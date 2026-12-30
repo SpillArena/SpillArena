@@ -306,6 +306,15 @@ const GAMES = [
     art: (lang) => crackedArt(lang),
     glyph: () => crackedGlyph(),
   },
+  {
+    id: 12, file: 'ChainRoll', title: ['Chain', 'Roll'],
+    bg: '#2d6863', deep: '#1d4744', accent: '#ffc43d', ink: '#fff3d6', pattern: 'dots',
+    bannerOffsetY: -18,
+    genre: { no: 'Felles kulebane', en: 'Shared marble run' },
+    tagline: { no: 'Bygg videre. Få kula til mål.', en: 'Build on it. Reach the goal.' },
+    art: () => chainRollArt(),
+    glyph: () => chainRollGlyph(),
+  },
 ]
 
 // ---- FleetBot: brettet og admiralen fra spillet, i botskjermen
@@ -1010,6 +1019,24 @@ function crackedArt(lang) {
   out += text('A', FONTS.sansBold, 20, 42, 456, { middle: true, anchor: 'middle', fill: '#f2b544' })
   out += text(lang === 'no' ? 'Å' : 'Z', FONTS.sansBold, 20, 454, 456, { middle: true, anchor: 'middle', fill: '#f2b544' })
   return out
+}
+
+// ---- ChainRoll: the pegboard wall, two wooden ramps, a spring and the red marble.
+
+function chainRollPieces() {
+  const plank = (x1, y1, x2, y2, color) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${color}" stroke-width="20" stroke-linecap="round"/>`
+  return plank(40, 130, 230, 215, '#d99a55') + plank(285, 345, 440, 300, '#d99a55') + plank(170, 385, 260, 385, '#ffc43d')
+    + '<path d="M190 396l24 10-24 10 24 10M222 396l24 10-24 10 24 10" fill="none" stroke="#e8eef5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M250 218Q330 260 345 318" fill="none" stroke="#fff3d6" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 24"/>'
+    + '<circle cx="90" cy="105" r="36" fill="#e5383b"/><circle cx="77" cy="92" r="11" fill="#ffd9da"/>'
+}
+
+function chainRollArt() {
+  return g('transform="translate(8 -6)"', chainRollPieces())
+}
+
+function chainRollGlyph() {
+  return g('transform="translate(12 20) scale(.95)"', chainRollPieces())
 }
 
 // ---------------------------------------------------------------- bilder

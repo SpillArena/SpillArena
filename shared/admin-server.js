@@ -125,6 +125,14 @@ export const BOARDS = [
     score: 'total_score',
     at: 'created_at',
   },
+  // The solo leaderboard. Fewer pieces is better.
+  {
+    game: 'chainroll',
+    table: 'chainroll_scores',
+    match: 'username = ?1 COLLATE NOCASE',
+    score: 'pieces',
+    at: 'created_at',
+  },
 ]
 
 /**

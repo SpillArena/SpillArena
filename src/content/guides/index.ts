@@ -9,6 +9,7 @@ import melodyrush from './melodyrush.json' with { type: 'json' }
 import hitline from './hitline.json' with { type: 'json' }
 import sipzone from './sipzone.json' with { type: 'json' }
 import cracked from './cracked.json' with { type: 'json' }
+import chainroll from './chainroll.json' with { type: 'json' }
 
 export type Guide = {
   title: string
@@ -19,5 +20,5 @@ export type Guide = {
 
 /** One long-form guide per game, written per language. */
 export const guides: Record<string, { no: Guide; en: Guide }> = {
-  fleetbot, hangbot, scribblebot, atlasmaster, proportionpanic, pixelpanic, erashuffle, melodyrush, hitline, sipzone, cracked,
+  fleetbot, hangbot, scribblebot, atlasmaster, proportionpanic, pixelpanic, erashuffle, melodyrush, hitline, sipzone, cracked, chainroll,
 }

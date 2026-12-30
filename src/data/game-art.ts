@@ -32,6 +32,9 @@ import SipZoneIcon from '../assets/games/icons/SipZone.svg'
 import CrackedNo from '../assets/games/Cracked.no.svg'
 import CrackedEn from '../assets/games/Cracked.en.svg'
 import CrackedIcon from '../assets/games/icons/Cracked.svg'
+import ChainRollNo from '../assets/games/ChainRoll.no.svg'
+import ChainRollEn from '../assets/games/ChainRoll.en.svg'
+import ChainRollIcon from '../assets/games/icons/ChainRoll.svg'
 
 export type ArtLanguage = 'no' | 'en'
 
@@ -55,4 +58,5 @@ export const gameArt: Record<number, GameArt> = {
     9: { banner: { no: HitlineNo, en: HitlineEn }, icon: HitlineIcon },
     10: { banner: { no: SipZoneNo, en: SipZoneEn }, icon: SipZoneIcon },
     11: { banner: { no: CrackedNo, en: CrackedEn }, icon: CrackedIcon },
+    12: { banner: { no: ChainRollNo, en: ChainRollEn }, icon: ChainRollIcon },
 }

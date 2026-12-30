@@ -1,0 +1,136 @@
+{
+  "no": {
+    "title": "ChainRoll: kulebane alene eller sammen",
+    "intro": "ChainRoll handler om å få en kule i mål ved å legge brikker i banen. Spill alene og bruk så få brikker som mulig, eller åpne et rom og bygg banen sammen med andre, én brikke hver.",
+    "sections": [
+      {
+        "h": "Slik spiller du",
+        "p": [
+          "Velg en brikke og trykk i banen. Dra brikken for å flytte den, og dra den runde knotten for å rotere. Et spor viser starten på sprettet. Trykk på Legg brikken når du er klar, så slippes kula.",
+          "Målebåndet øverst viser hele banen. Trykk på det for å se framover og planlegge hvor neste brikke bør stå. Søylene på gulvet må kula over, eller så kan du bruke dem som vegg."
+        ]
+      },
+      {
+        "h": "Alene",
+        "p": [
+          "Alle får samme solobane hver dag, med sin egen avstand til mål. En brikke blir stående hvis kula treffer den og kommer lenger enn før. Ellers forsvinner den, og et rødt spor viser hvor kula gikk. Du kan prøve så mange ganger du vil, angre siste brikke og starte på nytt.",
+          "Du vinner ved å komme i mål med færrest mulig brikker. Er to like, teller flest stjerner, og deretter hvem som kom først. Logg inn for å komme på dagens toppliste. Uten konto kan du fortsatt spille solobanen."
+        ]
+      },
+      {
+        "h": "Flerspiller",
+        "p": [
+          "Én spiller lager et rom og sender romkoden til de andre. Det er plass til to til seks spillere, og alle må være logget inn på SpillArena. Verten starter kampen når alle er inne.",
+          "Dere legger en brikke hver, på tur, med tretti sekunder på hver tur. Når alle har lagt sin brikke, slippes kula og alle ser det samme løpet. Brikkene blir liggende til neste runde, så banen vokser. Hvem som begynner, går på rundgang.",
+          "Kampen er over når kula når mål, eller etter åtte runder. Den med flest poeng vinner, og verten kan starte en ny kamp på en ny bane med de samme spillerne."
+        ]
+      },
+      {
+        "h": "Brikkene",
+        "p": [
+          "Rampen er en trebjelke som kula ruller eller spretter på. Den gir ingen ny fart, men kan snu et fall til en bevegelse framover.",
+          "Fjæra kaster kula ut igjen med mer kraft enn den kom inn med. Den er nyttig når kula er lav og nesten nede ved gulvet.",
+          "Vifta blåser i den retningen den peker. Kula trenger ikke å treffe selve vifta, det holder at den passerer gjennom luftstrømmen.",
+          "Klossen finnes bare i flerspiller. Den tar farten fra kula, og brukes til å stoppe de andre."
+        ]
+      },
+      {
+        "h": "Poeng i flerspiller",
+        "p": [
+          "Brikken din får ett poeng for hver meter kula kommer videre etter å ha truffet den, fram til neste brikke. Klossen gir ti poeng når kula treffer den. En stjerne gir fem poeng til eieren av brikken som sendte kula dit, og den som har den siste brikken før mål, får tjue ekstra."
+        ]
+      },
+      {
+        "h": "Et eksempel",
+        "p": [
+          "Kari legger en rampe som får kula tretti meter videre. Ola legger en kloss rett etter rampen. Når kula slippes, får Kari poeng for strekningen fram til klossen, og Ola får ti poeng for å stoppe den."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Må jeg ha konto?",
+        "a": "Ikke for å spille alene. Du trenger konto for topplisten og for flerspiller."
+      },
+      {
+        "q": "Hvor mange forsøk har jeg alene?",
+        "a": "Så mange du vil. Det er antall brikker i løsningen som teller."
+      },
+      {
+        "q": "Når kommer ny bane?",
+        "a": "Solobanen bytter ved midnatt norsk tid. I flerspiller får hver kamp sin egen bane."
+      },
+      {
+        "q": "Hva skjer hvis noen ikke legger brikke i tide?",
+        "a": "Turen går videre til neste spiller etter tretti sekunder."
+      }
+    ]
+  },
+  "en": {
+    "title": "ChainRoll: a marble run alone or together",
+    "intro": "ChainRoll is about getting a marble to the goal by placing pieces on the course. Play alone and use as few pieces as you can, or open a room and build the course with others, one piece each.",
+    "sections": [
+      {
+        "h": "How to play",
+        "p": [
+          "Choose a piece and press on the course. Drag the piece to move it, and drag the round knob to rotate it. A trail shows the start of the bounce. Press Place the piece when you are ready, and the marble drops.",
+          "The tape measure at the top shows the whole course. Press it to look ahead and plan where the next piece should go. The marble has to get over the pillars on the floor, or you can use them as walls."
+        ]
+      },
+      {
+        "h": "Solo",
+        "p": [
+          "Everyone gets the same solo course each day, with its own distance to the goal. A piece stays if the marble hits it and gets further than before. Otherwise it disappears and a red trail shows where the marble went. Try as often as you like, undo the last piece or start over.",
+          "You win by reaching the goal with as few pieces as possible. Ties go to the most stars, then to whoever got there first. Sign in to get on the daily leaderboard. You can still play the solo course without an account."
+        ]
+      },
+      {
+        "h": "Multiplayer",
+        "p": [
+          "One player creates a room and sends the room code to the others. There is room for two to six players, and everyone has to be signed in to SpillArena. The host starts the match once everyone is in.",
+          "You place one piece each, in turn, with thirty seconds per turn. When everyone has placed a piece, the marble drops and all players watch the same run. The pieces stay for the next round, so the course grows. The player who starts changes each round.",
+          "The match ends when the marble reaches the goal, or after eight rounds. The most points wins, and the host can start another match on a new course with the same players."
+        ]
+      },
+      {
+        "h": "The pieces",
+        "p": [
+          "The ramp is a wooden beam the marble rolls or bounces on. It adds no speed, but it can turn a fall into forward movement.",
+          "The spring throws the marble back out with more force than it came in with. It helps when the marble is low and close to the floor.",
+          "The fan blows in the direction it points. The marble does not have to hit the fan itself, passing through the air stream is enough.",
+          "The block exists only in multiplayer. It takes the speed out of the marble and is used to stop the others."
+        ]
+      },
+      {
+        "h": "Multiplayer points",
+        "p": [
+          "Your piece earns one point for every metre the marble travels after hitting it, until the next piece. The block earns ten points when the marble hits it. A star gives five points to the owner of the piece that sent the marble there, and the last piece before the goal earns twenty more."
+        ]
+      },
+      {
+        "h": "An example",
+        "p": [
+          "Kari places a ramp that carries the marble thirty metres further. Ola places a block just after the ramp. When the marble drops, Kari scores for the distance up to the block, and Ola scores ten points for stopping it."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need an account?",
+        "a": "Not to play solo. You need one for the leaderboard and for multiplayer."
+      },
+      {
+        "q": "How many attempts do I get alone?",
+        "a": "As many as you like. What counts is the number of pieces in the solution."
+      },
+      {
+        "q": "When is there a new course?",
+        "a": "The solo course changes at midnight Norwegian time. In multiplayer every match has its own course."
+      },
+      {
+        "q": "What if someone does not place in time?",
+        "a": "The turn moves to the next player after thirty seconds."
+      }
+    ]
+  }
+}

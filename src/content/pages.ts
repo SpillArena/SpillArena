@@ -58,6 +58,7 @@ const GUIDE_META: Record<GuideSlug, { art: string; category: 'strategy' | 'words
   proportionpanic: { art: 'ProportionPanic', category: 'knowledge' }, pixelpanic: { art: 'PixelPanic', category: 'words' },
   erashuffle: { art: 'EraShuffle', category: 'knowledge' }, melodyrush: { art: 'MelodyRush', category: 'music' },
   hitline: { art: 'Hitline', category: 'music' }, sipzone: { art: 'SipZone', category: 'party' }, cracked: { art: 'Cracked', category: 'words' },
+  chainroll: { art: 'ChainRoll', category: 'strategy' },
 }
 export const posterPath = (slug: GuideSlug, language: Language) => `/art/games/${GUIDE_META[slug].art}.${language}.svg`
 
