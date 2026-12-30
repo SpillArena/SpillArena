@@ -58,6 +58,10 @@
         "title": "Selskapet ditt",
         "body": "Koden til selskapet du er med i, bare i denne fanen, så du kommer tilbake til det hvis du laster siden på nytt."
       },
+      "recent": {
+        "title": "Spillene du åpnet sist",
+        "body": "Hvilke spill du åpnet og når, så forsiden kan vise dem under «Fortsett å spille»."
+      },
       "choice": {
         "title": "Svaret ditt på dette spørsmålet",
         "body": "Om du sa ja eller nei, så vi ikke spør igjen. Dette lagres også hvis du avslår."
@@ -720,7 +724,22 @@
     "privacyLink": "Personvern",
     "termsLink": "Vilkår",
     "faqLink": "Spørsmål",
-    "contactLink": "Kontakt"
+    "contactLink": "Kontakt",
+    "playersUpTo": "Opptil {{max}} spillere",
+    "recent": {
+      "title": "Fortsett å spille",
+      "opened_zero": "Sist spilt i dag",
+      "opened_one": "Sist spilt i går",
+      "opened_other": "Sist spilt for {{count}} dager siden"
+    },
+    "daily": {
+      "title": "Dagens utfordringer",
+      "new": "Ikke spilt i dag",
+      "started": "Du er i gang",
+      "done": "Ferdig for i dag",
+      "streak_one": "{{count}} dag på rad",
+      "streak_other": "{{count}} dager på rad"
+    }
   },
   "profile": {
     "backToGames": "Tilbake til spillene",

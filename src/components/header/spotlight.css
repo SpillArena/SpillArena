@@ -4,10 +4,10 @@
 
 .spotlight-trigger {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 8px 0 14px;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted);
-  font-size: 13px; font-weight: 600; text-align: left; transition: border-color 150ms, background 150ms;
+  border: 0; border-radius: 999px; background: var(--glass-raised); color: var(--ink);
+  font-size: 13px; font-weight: 600; text-align: left; transition: background 150ms;
 }
-.spotlight-trigger:hover { border-color: var(--accent-ink); color: var(--ink); }
+.spotlight-trigger:hover { background: var(--accent-soft); }
 .spotlight-trigger-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .spotlight kbd, .spotlight-trigger kbd {
@@ -20,11 +20,9 @@
 /* Paletten: øverst på skjermen, ikke midt på, så treffene har plass under feltet */
 .spotlight {
   margin: 12vh auto auto; width: 620px; max-width: calc(100vw - 32px); max-height: min(560px, calc(100dvh - 24vh));
-  padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink);
-  box-shadow: 0 30px 100px #0003; overflow: hidden;
+  padding: 0; border-radius: 28px; color: var(--ink); overflow: hidden;
 }
 .spotlight[open] { display: flex; flex-direction: column; }
-.spotlight::backdrop { background: #17112180; backdrop-filter: blur(4px); }
 
 .spotlight-field { display: flex; align-items: center; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .spotlight-field input {
@@ -36,13 +34,13 @@
 .spotlight-cancel { display: none; border: 0; background: none; color: var(--accent-ink); font-weight: 650; font-size: 15px; padding: 10px 0 10px 6px; min-height: 44px; }
 
 .spotlight-results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; }
-.spotlight-result { display: flex; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+.spotlight-result { display: flex; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 20px; cursor: pointer; }
 .spotlight-result[aria-selected="true"] { background: var(--accent-soft); }
 .spotlight-result img { width: 44px; height: 44px; flex-shrink: 0; border-radius: 11px; }
 .spotlight-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .spotlight-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
 .spotlight-meta { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.spotlight-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; padding: 2px 6px; border-radius: 999px; background: #fbbf24; color: #451a03; }
+.spotlight-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; padding: 2px 6px; border-radius: 999px; background: #ffe5a3; color: #5e3b09; }
 .spotlight-arrow { flex-shrink: 0; color: var(--accent-ink); opacity: 0; }
 .spotlight-result[aria-selected="true"] .spotlight-arrow { opacity: 1; }
 

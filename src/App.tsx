@@ -8,6 +8,7 @@ import { isAdFreePage } from './lib/adFreePages'
 import HeaderSection from './components/header/HeaderSection'
 import HeroSection from './components/main/HeroSection'
 import GamesSection from './components/main/GamesSection'
+import HomeShortcuts from './components/main/HomeShortcuts'
 import BetaWarningModal from './components/main/BetaWarningModal'
 import InstallPrompt from './components/main/InstallPrompt'
 import FooterSection from './components/footer/FooterSection'
@@ -122,6 +123,7 @@ export default function App() {
       {accountDeleted && <p className="account-deleted-notice" role="status">{t('account.deletion.success')}</p>}
       {page === 'home' ? <>
         <HeroSection onSurprise={pickGame} onPlay={handleGameClick} />
+        <HomeShortcuts username={username} onPlay={handleGameClick} />
         <GamesSection onClick={handleGameClick} />
         <HomeIntroduction language={i18n.resolvedLanguage === 'en' ? 'en' : 'no'} />
         <aside className="account-strip" aria-labelledby="account-strip-title"><div className="account-symbol" aria-hidden="true"><ArrowUpRight size={28} /></div><div><h2 id="account-strip-title">{t('lobby.accountTitle')}</h2><p>{t('lobby.accountDescription')}</p></div><a className="button secondary" href={isSignedIn ? '#profile' : '#login'}>{t(isSignedIn ? 'account.yourProfile' : 'lobby.accountMore')}<ArrowUpRight size={16} aria-hidden="true" /></a></aside>

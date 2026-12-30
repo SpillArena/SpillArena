@@ -1,4 +1,7 @@
+import { consentStorage } from '../account'
 import { games, type Game } from '../data/games'
+import { RECENT_KEY, withOpened } from '../lib/returning'
+import { gameSlug } from '../party/slug'
 
 /*
  * SpillArena-lasteren: brikkene i logoen som lander én etter én langs S-en.
@@ -27,14 +30,18 @@ export function showLoader(label: string): void {
   loader.classList.remove('is-boot', 'is-hidden')
 }
 
+/** Husker når spillet sist ble åpnet, til «Fortsett å spille» på forsiden. */
+const rememberOpened = (game: Game) => consentStorage.set(RECENT_KEY, withOpened(consentStorage.get, gameSlug(game), Date.now()))
+
 /** Går til spillet, med lasteren oppe mens det henter seg inn. */
 export function goToGame(game: Game, label: string): void {
+  rememberOpened(game)
   showLoader(label)
   window.location.assign(game.liveUrl)
 }
 
-/** Full adresse uten skråstrek til slutt, så /melodyrush og /melodyrush/ er samme spill. */
-const normalizeUrl = (url: string) => new URL(url, window.location.href).href.replace(/\/+$/, '')
+/** Adressen uten #del og skråstrek til slutt, så /melodyrush, /melodyrush/ og /melodyrush/#daily er samme spill. */
+const normalizeUrl = (url: string) => { const { origin, pathname } = new URL(url, window.location.href); return (origin + pathname).replace(/\/+$/, '') }
 
 /**
  * Viser lasteren for VANLIGE lenker til et spill også, utvalgt spill, «Spill
@@ -53,7 +60,7 @@ export function installGameLinkLoader(labelFor: (game: Game) => string): () => v
     const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
     if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return
     const game = byUrl.get(normalizeUrl(link.href))
-    if (game) showLoader(labelFor(game))
+    if (game) { rememberOpened(game); showLoader(labelFor(game)) }
   }
 
   /*

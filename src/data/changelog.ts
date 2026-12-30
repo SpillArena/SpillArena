@@ -8,6 +8,19 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
     {
         date: '30-12-2026',
+        title: 'Liquid glass, and a quicker way back into your games',
+        release: '1.23.0',
+        changes: [
+            'The menu and the game filters are now glass that floats over the games and follows you down the page. Windows, search and menus match',
+            'Keep playing: the front page shows the last games you opened, on this device or with your account',
+            'Today’s challenges: see whether you have played the daily rounds in Cracked and Proportion Panic, and your Cracked streak',
+            'Game cards say how many can play, and the label no longer covers the picture',
+            'The storage dialog has a new look, here and in every game',
+            'If your device asks for less transparency, the glass turns solid',
+        ],
+    },
+    {
+        date: '30-12-2026',
         title: 'Games no longer get stuck when someone leaves',
         release: '1.22.1',
         changes: [

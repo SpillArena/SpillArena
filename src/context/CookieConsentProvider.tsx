@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { CookieConsentContext } from './cookie-consent-context'
 import { OPTIONAL_KEYS } from '../lib/cookieConsent'
+import { RECENT_KEY } from '../lib/returning'
 import { declareStoredKeys, getConsent, onConsentChange, openConsentDialog, setConsent as recordConsent } from '../account'
 import type { ConsentStatus } from '../account'
 
@@ -14,6 +15,8 @@ import type { ConsentStatus } from '../account'
  * Nøklene forsiden selv bruker meldes inn ved oppstart, så et nei, gitt her
  * eller i et spill, rydder dem bort. Økten er meldt inn av consent.ts selv.
  */
+// the part first: declaring wipes keys whose part is off
+declareStoredKeys([RECENT_KEY], 'progress')
 declareStoredKeys(OPTIONAL_KEYS)
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
