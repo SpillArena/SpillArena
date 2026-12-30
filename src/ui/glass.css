@@ -1,7 +1,7 @@
 /*
  * Liquid glass: the material for everything that floats above the games.
  *
- * Use it for the layer you steer with (header, filters, the spotlight caption, dialogs, menus).
+ * Use it for the layer you steer with (header, filters, the spotlight caption, shortcuts, dialogs, menus).
  * Game cards, forms and running text stay solid: glass needs something to float over, and
  * glass on glass turns to fog.
  *
@@ -11,16 +11,17 @@
  * dialogs etc. thicker glass, set directly on the element because it scrolls its own content.
  */
 :root {
-  --glass-fill: light-dark(color-mix(in srgb, #fffdf9 66%, transparent), color-mix(in srgb, #1d1925 62%, transparent));
+  --glass-fill: light-dark(color-mix(in srgb, #fffdf9 66%, transparent), color-mix(in srgb, #1d1925 67%, transparent));
   --glass-thick: light-dark(color-mix(in srgb, #fffdf9 84%, transparent), color-mix(in srgb, #211d29 82%, transparent));
   /* what sits on glass: a brighter patch, never another blur */
   --glass-raised: light-dark(#ffffff8c, #ffffff17);
-  --glass-blur: blur(4px) saturate(1.7);
+  --glass-blur: blur(3px) saturate(1.8);
   --glass-rim:
     inset 0 1px 1px light-dark(#fffffff2, #ffffff59),
     inset 1px 0 1px light-dark(#ffffff99, #ffffff24),
     inset 0 -1px 1px light-dark(#ffffff80, #ffffff1f),
     0 0 0 1px light-dark(#2923351a, #ffffff29);
+  --glass-shine: light-dark(#fff, #ffffffa6);
   --glass-shadow: 0 10px 30px -10px light-dark(#29233547, #000000a6);
 }
 
@@ -30,6 +31,13 @@
   background: var(--glass-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur) var(--lens,);
+}
+/* The light on the rim: strong from the top left, reflected at the bottom right, faint at the corners between. */
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.25px;
+  background: linear-gradient(135deg, var(--glass-shine), transparent 38%, transparent 62%, var(--glass-shine));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .lens-defs { position: absolute; width: 0; height: 0; }
 
@@ -52,9 +60,19 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-fill: var(--card); --glass-thick: var(--card); }
 }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+/* Less transparency: nothing shows through, but the light, the rim and the shadow stay, so it is still glass. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: linear-gradient(light-dark(#fffefb, #2c2638), light-dark(#f4efea, #1f1a28));
+    --glass-thick: light-dark(#fffdf9, #211d29); --glass-raised: light-dark(#fff, #3a3348);
+  }
+  .glass::before, .sa-dialog, .spotlight, .sa-select-menu, .install-prompt, .beta-badge, .art-arrow { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .beta-badge, .art-arrow { background: #15101f; }
+}
+/* More contrast: plain surfaces with a clear edge. */
+@media (prefers-contrast: more) {
   :root { --glass-fill: var(--card); --glass-thick: var(--card); --glass-raised: var(--paper); --glass-rim: 0 0 0 1px var(--muted); }
   .glass::before, .sa-dialog, .spotlight, .sa-select-menu, .install-prompt, .beta-badge, .art-arrow { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .beta-badge, .art-arrow { background: #15101f; }
-  .hero-light { display: none; }
+  .hero-light, .shortcut-light, .glass::after { display: none; }
 }

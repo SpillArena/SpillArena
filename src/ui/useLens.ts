@@ -2,7 +2,9 @@ import { useEffect, useRef } from 'react'
 
 /*
  * The bent edge of the liquid glass. An SVG displacement map, drawn to the exact size of the
- * element, pulls the backdrop inwards along the rim like a convex lens.
+ * element, pulls the backdrop inwards along the rim like a convex lens. Red bends a little further
+ * than blue, so strong edges behind the glass get a thin colour fringe, as in real glass.
+ * The curve and the proportions follow github.com/0kzh/glisse (MIT), which matched them to iOS.
  *
  * Only Chromium can run an SVG filter on a backdrop. Other browsers accept the syntax and then
  * drop the whole effect, blur included, so they must never get --lens. They keep the frosted
@@ -12,9 +14,14 @@ type Brands = { userAgentData?: { brands: { brand: string }[] } }
 const canRefract = () => !!(navigator as Navigator & Brands).userAgentData?.brands.some(({ brand }) => brand === 'Chromium')
 
 const SVG = 'http://www.w3.org/2000/svg'
-/** Widest bent rim, and the furthest a pixel is moved, in CSS pixels. */
-const RIM = 26
-const BEND = 40
+/** The bent rim is this share of the shorter side, at most MAX_RIM CSS pixels, and reaches twice its own width in. */
+const RIM_SHARE = .3
+const MAX_RIM = 36
+const REACH = 2
+/** How much further than green red bends, and how much less blue does. */
+const DISPERSION = .06
+
+const rimOf = (width: number, height: number) => Math.min(MAX_RIM, RIM_SHARE * Math.min(width, height))
 
 /** Red holds the horizontal shift and green the vertical one; 128 means "leave this pixel". */
 function lensMap(width: number, height: number, cornerRadius: number): string {
@@ -27,7 +34,7 @@ function lensMap(width: number, height: number, cornerRadius: number): string {
   const halfWidth = width / 2
   const halfHeight = height / 2
   const radius = Math.min(cornerRadius, halfWidth, halfHeight)
-  const rim = Math.min(RIM, halfWidth, halfHeight)
+  const rim = rimOf(width, height)
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const px = x + .5 - halfWidth
     const py = y + .5 - halfHeight
@@ -37,7 +44,9 @@ function lensMap(width: number, height: number, cornerRadius: number): string {
     const cornerY = Math.max(qy, 0)
     const corner = Math.hypot(cornerX, cornerY)
     const inside = radius - corner - Math.min(Math.max(qx, qy), 0)
-    const bend = Math.min(1, Math.max(0, 1 - inside / rim)) ** 2
+    // a round bezel: hardly any bend where it meets the flat middle, steep at the very edge
+    const depth = Math.min(1, Math.max(0, inside / rim))
+    const bend = 1 - Math.sqrt((2 - depth) * depth)
     const [normalX, normalY] = corner > 0 ? [cornerX / corner, cornerY / corner] : qx > qy ? [1, 0] : [0, 1]
     const index = (y * width + x) * 4
     image.data[index] = 128 - 127 * bend * normalX * Math.sign(px)
@@ -61,13 +70,35 @@ export function useLens<T extends HTMLElement>() {
     svg.setAttribute('aria-hidden', 'true')
     const filter = document.createElementNS(SVG, 'filter')
     const map = document.createElementNS(SVG, 'feImage')
-    const displace = document.createElementNS(SVG, 'feDisplacementMap')
     const set = (node: Element, attributes: Record<string, string | number>) =>
       Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, String(value)))
     set(filter, { id, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB', x: 0, y: 0 })
     set(map, { x: 0, y: 0, result: 'map', preserveAspectRatio: 'none' })
-    set(displace, { in: 'SourceGraphic', in2: 'map', scale: BEND * 2, xChannelSelector: 'R', yChannelSelector: 'G' })
-    filter.append(map, displace)
+    filter.append(map)
+    const bends: { displace: Element; spread: number }[] = []
+    const addBend = (spread: number) => {
+      const displace = document.createElementNS(SVG, 'feDisplacementMap')
+      set(displace, { in: 'SourceGraphic', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G' })
+      filter.append(displace)
+      bends.push({ displace, spread })
+    }
+    // Each colour is bent on its own, then the three are laid back together. That is three passes for one,
+    // so phones and tablets bend all colours alike.
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) addBend(1)
+    else {
+      [1 + DISPERSION, 1, 1 - DISPERSION].forEach((spread, channel) => {
+        addBend(spread)
+        const only = document.createElementNS(SVG, 'feColorMatrix')
+        const row = (index: number) => [0, 1, 2, 3, 4].map(column => Number(index === channel && column === channel)).join(' ')
+        set(only, { values: `${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0`, result: `colour${channel}` })
+        filter.append(only)
+      })
+      for (const [first, second, result] of [['colour0', 'colour1', 'pair'], ['pair', 'colour2', 'all']]) {
+        const blend = document.createElementNS(SVG, 'feBlend')
+        set(blend, { in: first, in2: second, mode: 'screen', result })
+        filter.append(blend)
+      }
+    }
     svg.append(filter)
     document.body.append(svg)
 
@@ -79,6 +110,7 @@ export function useLens<T extends HTMLElement>() {
       if (!width || !height || size === drawn) return
       drawn = size
       set(filter, { width, height })
+      bends.forEach(({ displace, spread }) => displace.setAttribute('scale', String(2 * REACH * rimOf(width, height) * spread)))
       set(map, { width, height, href: lensMap(width, height, parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0) })
       element.style.setProperty('--lens', `url("#${id}")`)
     })

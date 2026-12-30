@@ -63,13 +63,17 @@ html[lang="en"] .hero h1 { font-size: clamp(46px, 5.8vw, 96px); }
 .shortcuts > section:has(li:nth-child(3)) { flex-grow: 3; flex-basis: 600px; }
 .shortcuts h2 { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -.4px; margin: 0 0 14px; }
 .shortcuts ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
-.shortcut { display: flex; align-items: center; gap: 14px; height: 100%; padding: 10px 18px 10px 10px; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 1px var(--line); transition: box-shadow 150ms; }
-.shortcut:hover { box-shadow: 0 0 0 1px var(--accent-ink); }
+.shortcut { display: flex; align-items: center; gap: 14px; height: 100%; padding: 10px 18px 10px 10px; border-radius: 26px; overflow: hidden; transition: box-shadow 150ms; }
+/* each shortcut is lit by its own icon, as the hero is by its poster */
+.shortcut .shortcut-light { position: absolute; z-index: -2; left: -14px; top: 50%; width: 62%; height: 190%; translate: 0 -50%; object-fit: cover; border-radius: 50%; filter: blur(26px) saturate(1.6); opacity: .75; pointer-events: none; }
+/* no see-through surface: the icon tints it instead */
+@media (prefers-reduced-transparency: reduce) { .shortcut .shortcut-light { z-index: -1; opacity: .24; } }
+.shortcut:hover { box-shadow: var(--glass-rim), var(--glass-shadow), 0 0 0 1px var(--accent-ink); }
 .shortcut img { flex-shrink: 0; border-radius: 16px; }
 .shortcut svg { flex-shrink: 0; color: var(--accent-ink); }
-.shortcut-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.shortcut-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; font-size: 13px; line-height: 1.4; color: color-mix(in srgb, var(--ink) 75%, var(--muted)); }
 .shortcut-text strong { font-size: 15px; font-weight: 650; color: var(--ink); }
-.shortcut[data-done] { background: var(--accent-soft); }
+
 .games-section { padding-top: 24px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
 .section-heading .eyebrow { color: var(--muted); font-size: 10px; }
