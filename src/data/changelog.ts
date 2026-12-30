@@ -7,6 +7,19 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
     {
+        date: '30-12-2026',
+        title: 'Games no longer get stuck when someone leaves',
+        release: '1.22.1',
+        changes: [
+            'SipZone: Bussruta carries on when a player leaves, as long as two remain. If the round is waiting for someone who closed the window, they are removed after a minute, or right away if the host chooses to move on. The host can also remove players',
+            'FleetBot: if your opponent closes the window while the match is waiting for them, you win after a minute. Leaving during that wait no longer counts as a loss',
+            'MelodyRush: a one-on-one match no longer waits forever for an opponent who has gone. After a minute, song picking ends and a match in progress goes to the results',
+            'HangBot: if the player choosing the word disappears, everyone is back in the lobby after a minute instead of five',
+            'Hitline: a player who has been away for 45 seconds has their turn skipped automatically and keeps their place',
+            'If the host disappears in SipZone, FleetBot, HangBot or MelodyRush, another player takes over as host: after a minute in a game, or three in the lobby',
+        ],
+    },
+    {
         date: '12-11-2026',
         title: 'Choose what is stored, and one footer for every game',
         release: '1.22.0',
