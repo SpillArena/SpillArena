@@ -85,7 +85,7 @@ function guideCard(slug: GuideSlug, language: Language) {
 export function HomeIntroduction({ language }: { language: Language }) {
   const c = copyFor(language).content
   return h('section', { className: 'home-introduction', 'aria-labelledby': 'introduction-title' },
-    h('h2', { id: 'introduction-title' }, c.homeTitle), h('p', null, c.homeIntro), h('p', null, c.homeDetail),
+    h('h2', { id: 'introduction-title' }, c.homeTitle), h('div', { className: 'home-introduction-text' }, h('p', null, c.homeIntro), h('p', null, c.homeDetail)),
     h('nav', { 'aria-label': c.guidesLink }, h('a', { className: 'button secondary', href: '/games/' }, c.guidesLink), h('a', { className: 'button text-button', href: '/about/' }, c.aboutLink)))
 }
 

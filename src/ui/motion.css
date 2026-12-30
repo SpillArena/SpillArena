@@ -1,0 +1,58 @@
+/*
+ * All movement in the lobby, in one place, so everything shares the same pace. Hover and press are quick,
+ * things that appear take a little longer, and leaving is faster than arriving.
+ * lobby.css turns transitions and animations off for people who ask for reduced motion.
+ */
+:root { --ease: cubic-bezier(.2, 0, 0, 1); --quick: 180ms; --glide: 320ms; }
+
+:is(.button, .icon-button, .account-button, .nav-link, .spotlight-trigger, .spotlight-result, .spotlight-arrow, .filter, .option, .auth-tab,
+  .accent-option, .shortcut, .back-link, .back-link > svg, .game-entry, .game-entry .card-play, .game-entry .game-guide-link, .guide-card,
+  .party-game, .party-card-create, .inline-link, .install-prompt-close, .sa-select-trigger, .sa-select-option, .art-arrow,
+  .footer-links a, .footer-links button, .faq-suggest-q, .avatar-option, .avatar-swatch, .avatar-color-auto,
+  .sa-form input, .sa-form textarea) {
+  transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease), border-color var(--quick) var(--ease),
+    box-shadow var(--quick) var(--ease), opacity var(--quick) var(--ease), text-decoration-color var(--quick) var(--ease),
+    transform var(--glide) var(--ease), translate var(--glide) var(--ease), scale var(--quick) var(--ease);
+}
+:is(.button, .shortcut, .card-play, .art-arrow, .spotlight-result) > svg, .card-play .card-arrow { transition: translate var(--glide) var(--ease), color var(--quick) var(--ease), opacity var(--quick) var(--ease); }
+.card-art img, .featured-art img { transition: scale 600ms var(--ease); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shortcut:hover { translate: 0 -2px; }
+  :is(.shortcut, .feature-play, .account-strip .button):hover > svg, .game-entry:hover .card-arrow { translate: 2px -2px; }
+  .hero-actions .primary:hover > svg { translate: 2px 2px; }
+  .game-entry:hover .card-art img, .featured-art:hover img { scale: 1.03; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button, .shortcut, .filter, .option, .accent-option, .icon-button, .account-button, .spotlight-trigger):active:not(:disabled) { scale: .97; }
+  .game-entry:has(.game-card[href]:active) { scale: .985; }
+
+  /* Dialogs and search rise in and sink out. "display" and "overlay" wait, so leaving is seen too. */
+  .sa-dialog, .spotlight {
+    opacity: 0; translate: 0 8px; scale: .97;
+    transition: opacity 160ms ease-in, translate 160ms ease-in, scale 160ms ease-in, display 160ms allow-discrete, overlay 160ms allow-discrete;
+  }
+  :is(.sa-dialog, .spotlight)[open] { opacity: 1; translate: 0 0; scale: 1; transition-duration: var(--glide); transition-timing-function: var(--ease); }
+  :is(.sa-dialog, .spotlight)::backdrop { opacity: 0; transition: opacity 160ms ease-in, display 160ms allow-discrete, overlay 160ms allow-discrete; }
+  :is(.sa-dialog, .spotlight)[open]::backdrop { opacity: 1; transition-duration: var(--glide); }
+  @starting-style {
+    :is(.sa-dialog, .spotlight)[open] { opacity: 0; translate: 0 14px; scale: .96; }
+    :is(.sa-dialog, .spotlight)[open]::backdrop { opacity: 0; }
+  }
+
+  .install-prompt { transition: opacity var(--glide) var(--ease), translate 480ms var(--ease); }
+  @starting-style { .install-prompt { opacity: 0; translate: 0 24px; } }
+  .is-swapped { animation: swap-in 420ms var(--ease); }
+  .faq-suggest-a { animation: swap-in var(--glide) var(--ease); }
+
+  /* whole pages and themes, see transition.ts; the rule below does the same between guides, help pages and the front page */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; animation-timing-function: ease; }
+}
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@keyframes swap-in { from { opacity: 0; } }
+
+/* on its way out: seen, not clickable */
+.sa-dialog:not([open]), .spotlight:not([open]) { pointer-events: none; }
+/* Locking the page behind a dialog removes a mouse user's scrollbar and moves everything sideways, so only touch locks. */
+.sa-dialog { overscroll-behavior: contain; }
+@media (hover: none) { body:has(.sa-dialog[open]) { overflow: hidden; } }
