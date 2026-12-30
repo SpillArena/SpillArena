@@ -1,6 +1,6 @@
 /* Spotlight-søket i headeren, se SpotlightSearch.tsx. */
 
-.header-search { min-width: 0; }
+.header-search { flex: 0 1 300px; min-width: 0; }
 
 .spotlight-trigger {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 8px 0 14px;
@@ -52,9 +52,10 @@
 
 @media (max-width: 720px) {
   /* bare ikonet: plassen går til konto og innstillinger */
-  .header-search { flex: 0 0 auto; }
+  .header-search { flex: 0 0 auto; margin-left: auto; }
   .spotlight-trigger { width: 44px; padding: 0; justify-content: center; border-radius: 50%; }
   .spotlight-trigger-label, .spotlight-trigger kbd { display: none; }
+  .header-search + .header-actions { margin-left: 0; }
   .spotlight { margin-top: 16px; max-height: calc(100dvh - 32px); }
   .spotlight-esc, .spotlight-hints { display: none; }
   .spotlight-cancel { display: block; }
