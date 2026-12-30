@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { crossfade } from '../ui/transition'
 import { readPreference, writePreference } from '../lib/cookieConsent'
 import { useCookieConsent } from './useCookieConsent'
 
@@ -47,8 +49,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [currentTheme, theme, consent])
 
+  const chooseTheme = (next: Theme) => crossfade(() => flushSync(() => setTheme(next)))
+
   return (
-    <ThemeContext.Provider value={{ theme, currentTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, currentTheme, setTheme: chooseTheme }}>
       {children}
     </ThemeContext.Provider>
   )

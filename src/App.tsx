@@ -1,5 +1,6 @@
 import { useGames } from './hooks/useGames'
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { gameBanner, type Game } from './data/games'
@@ -19,6 +20,7 @@ import { currentPage, legacyInfoPath, type Page } from './lib/pages'
 import ContactForm from './components/main/ContactForm'
 import Dialog from './ui/Dialog'
 import { goToGame } from './ui/loader'
+import { crossfade } from './ui/transition'
 import { useGlobalLoader } from './ui/useGlobalLoader'
 import PartyPage from './party/PartyPage'
 import { useParty } from './party/context'
@@ -56,6 +58,7 @@ export default function App() {
       url.hash = 'recover'
       window.history.replaceState(window.history.state, '', url)
     }
+    let shown = currentPage()
     const onHashChange = () => {
       // reklameskriptet kan ikke fjernes fra en side, bare lastes uten, se src/lib/adFreePages.ts
       const legacyPath = legacyInfoPath()
@@ -64,14 +67,25 @@ export default function App() {
         window.location.reload()
         return
       }
-      setPage(currentPage())
-      requestAnimationFrame(() => {
-        if (window.location.hash === '#games') document.getElementById('games')?.scrollIntoView()
-        else { window.scrollTo(0, 0); document.getElementById('main-content')?.focus({ preventScroll: true }) }
-      })
+      const settle = (behavior: ScrollBehavior) => {
+        if (window.location.hash === '#games') document.getElementById('games')?.scrollIntoView({ behavior })
+        else { window.scrollTo({ top: 0, behavior }); document.getElementById('main-content')?.focus({ preventScroll: true }) }
+      }
+      const next = currentPage()
+      if (next === shown) { setPage(next); requestAnimationFrame(() => settle('auto')); return }
+      shown = next
+      // a new page starts at its top; only movement within a page scrolls there
+      crossfade(() => { flushSync(() => setPage(next)); settle('instant'); document.documentElement.style.scrollBehavior = '' })
     }
+    // On Back the browser restores the scroll position between these two events. With smooth scrolling that would
+    // still be moving after the page has changed, so it is off until the new page is in place.
+    const onPopState = () => { if (currentPage() !== shown) document.documentElement.style.scrollBehavior = 'auto' }
+    window.addEventListener('popstate', onPopState)
     window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      window.removeEventListener('hashchange', onHashChange)
+    }
   }, [])
 
   useEffect(() => {

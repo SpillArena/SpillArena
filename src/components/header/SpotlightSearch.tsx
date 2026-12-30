@@ -80,11 +80,13 @@ export default function SpotlightSearch({ onSelect }: { onSelect: (game: Game) =
       .map(entry => entry.game)
   }, [index, query])
 
-  const close = () => {
-    setOpen(false)
+  /** Cleared on the way in, not out: the results should not change while the search fades away. */
+  const show = () => {
     setQuery('')
     setActive(0)
+    setOpen(true)
   }
+  const close = () => setOpen(false)
 
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -96,7 +98,7 @@ export default function SpotlightSearch({ onSelect }: { onSelect: (game: Game) =
       event.preventDefault()
       // ⌘K igjen lukker, som i Spotlight
       if (open) close()
-      else setOpen(true)
+      else show()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -136,7 +138,7 @@ export default function SpotlightSearch({ onSelect }: { onSelect: (game: Game) =
   const optionId = (index: number) => `${id}-option-${index}`
 
   return <>
-    <button type="button" className="spotlight-trigger" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-keyshortcuts={isMac() ? 'Meta+K' : 'Control+K'}>
+    <button type="button" className="spotlight-trigger" onClick={show} aria-haspopup="dialog" aria-keyshortcuts={isMac() ? 'Meta+K' : 'Control+K'}>
       <Search size={17} aria-hidden="true" />
       <span className="spotlight-trigger-label">{t('lobby.search.trigger')}</span>
       <kbd aria-hidden="true">{shortcut}</kbd>

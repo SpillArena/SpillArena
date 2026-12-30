@@ -656,20 +656,17 @@
     },
     "signIn": "Logg inn",
     "settings": "Innstillinger",
-    "eyebrow": "Små spill. Store utfordringer.",
     "titleFirst": "Alt står",
     "titleSecond": "på spill.",
     "intro": "Utfordre en bot. Test det du kan. Eller finn en ny favoritt. Neste runde er bare et klikk unna.",
     "explore": "Finn ditt neste spill",
     "surprise": "Overrask meg",
     "guestNote": "Gratis å spille. Ingen konto nødvendig.",
-    "featured": "I rampelyset",
     "featuredPopularity": "Mest besøkt siste 24 timer",
     "featuredFallback": "Oppdag et spill",
     "featuredDescription": "Verden ligger for dine føtter. Hvor godt kjenner du den?",
     "play": "Spill nå",
     "loadingGame": "Starter {{title}} …",
-    "collection": "Din neste «bare én runde til»",
     "allGames": "Finn din favoritt.",
     "filterLabel": "Filtrer spill",
     "filterMultiplayer": "Flerspiller",
@@ -728,9 +725,9 @@
     "playersUpTo": "Opptil {{max}} spillere",
     "recent": {
       "title": "Fortsett å spille",
-      "opened_zero": "Sist spilt i dag",
-      "opened_one": "Sist spilt i går",
-      "opened_other": "Sist spilt for {{count}} dager siden"
+      "opened_zero": "I dag",
+      "opened_one": "I går",
+      "opened_other": "For {{count}} dager siden"
     },
     "daily": {
       "title": "Dagens utfordringer",
