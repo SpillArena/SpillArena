@@ -1,20 +1,26 @@
 {
   "no": {
     "title": "ChainRoll: kulebane alene eller sammen",
-    "intro": "ChainRoll handler om å få en kule i mål ved å legge brikker i banen. Spill alene og bruk så få brikker som mulig, eller åpne et rom og bygg banen sammen med andre, én brikke hver.",
+    "intro": "ChainRoll handler om å få en kule i mål ved å legge brikker i banen. Spill dagens kamp og få høyest mulig poeng, eller åpne et rom og bygg banen sammen med andre, én brikke hver.",
     "sections": [
       {
         "h": "Slik spiller du",
         "p": [
-          "Velg en brikke og trykk i banen. Dra brikken for å flytte den, og dra den runde knotten for å rotere. Et spor viser starten på sprettet. Trykk på Legg brikken når du er klar, så slippes kula.",
+          "Velg en brikke og trykk i banen, eller dra brikken ut fra verktøylinja. Dra den for å flytte den, dra den runde knotten for å rotere, og trykk på krysset for å fjerne den. I dagens kamp legger du så mange brikker du vil før du trykker på Slipp kula. I flerspiller trykker du på Legg brikken når du er klar.",
           "Målebåndet øverst viser hele banen. Trykk på det for å se framover og planlegge hvor neste brikke bør stå. Søylene på gulvet må kula over, eller så kan du bruke dem som vegg."
         ]
       },
       {
-        "h": "Alene",
+        "h": "Dagens kamp",
         "p": [
-          "Alle får samme solobane hver dag, med sin egen avstand til mål. En brikke blir stående hvis kula treffer den og kommer lenger enn før. Ellers forsvinner den, og et rødt spor viser hvor kula gikk. Du kan prøve så mange ganger du vil, angre siste brikke og starte på nytt.",
-          "Du vinner ved å komme i mål med færrest mulig brikker. Er to like, teller flest stjerner, og deretter hvem som kom først. Logg inn for å komme på dagens toppliste. Uten konto kan du fortsatt spille solobanen."
+          "Det er én kamp om dagen, og alle får samme bane. Bygg i ro og mak, slipp kula for å prøve, og endre så mange ganger du vil. Når du er fornøyd, trykker du på Lever. Du kan bare levere én gang om dagen.",
+          "Når kula når mål, får du 2000 poeng, minus 100 for hver brikke i banen og pluss 250 for hver stjerne, men aldri mindre enn 100. Er to like, står den som leverte først øverst. Dra ned Toppliste for å se hvem som leder. Du må være logget inn for å levere."
+        ]
+      },
+      {
+        "h": "Baner",
+        "p": [
+          "Femti baner alene, fra lett til vanskelig. Etter hvert kommer søyler og klosser du må forbi, stjerner du må ta i samme løp, og et begrenset antall av hver brikke. Tallet på verktøyet viser hvor mange du har igjen. Klarer du en bane, åpnes neste. Framdriften lagres bare på denne enheten."
         ]
       },
       {
@@ -50,15 +56,15 @@
     "faq": [
       {
         "q": "Må jeg ha konto?",
-        "a": "Ikke for å spille alene. Du trenger konto for topplisten og for flerspiller."
+        "a": "Ikke for å prøve dagens bane. Du trenger konto for å levere og for flerspiller."
       },
       {
-        "q": "Hvor mange forsøk har jeg alene?",
-        "a": "Så mange du vil. Det er antall brikker i løsningen som teller."
+        "q": "Hvor mange forsøk har jeg?",
+        "a": "Du kan prøve så mange ganger du vil, men bare levere én gang om dagen."
       },
       {
         "q": "Når kommer ny bane?",
-        "a": "Solobanen bytter ved midnatt norsk tid. I flerspiller får hver kamp sin egen bane."
+        "a": "Dagens kamp bytter ved midnatt norsk tid. I flerspiller får hver kamp sin egen bane."
       },
       {
         "q": "Hva skjer hvis noen ikke legger brikke i tide?",
@@ -68,20 +74,26 @@
   },
   "en": {
     "title": "ChainRoll: a marble run alone or together",
-    "intro": "ChainRoll is about getting a marble to the goal by placing pieces on the course. Play alone and use as few pieces as you can, or open a room and build the course with others, one piece each.",
+    "intro": "ChainRoll is about getting a marble to the goal by placing pieces on the course. Play the daily match for the highest score, or open a room and build the course with others, one piece each.",
     "sections": [
       {
         "h": "How to play",
         "p": [
-          "Choose a piece and press on the course. Drag the piece to move it, and drag the round knob to rotate it. A trail shows the start of the bounce. Press Place the piece when you are ready, and the marble drops.",
+          "Choose a piece and press on the course, or drag it out of the toolbar. Drag it to move it, drag the round knob to rotate it, and press the cross to remove it. In the daily match, you lay as many pieces as you like before pressing Drop the marble. In multiplayer, press Place the piece when you are ready.",
           "The tape measure at the top shows the whole course. Press it to look ahead and plan where the next piece should go. The marble has to get over the pillars on the floor, or you can use them as walls."
         ]
       },
       {
-        "h": "Solo",
+        "h": "Daily match",
         "p": [
-          "Everyone gets the same solo course each day, with its own distance to the goal. A piece stays if the marble hits it and gets further than before. Otherwise it disappears and a red trail shows where the marble went. Try as often as you like, undo the last piece or start over.",
-          "You win by reaching the goal with as few pieces as possible. Ties go to the most stars, then to whoever got there first. Sign in to get on the daily leaderboard. You can still play the solo course without an account."
+          "There is one match a day, and everyone gets the same course. Build at your own pace, drop the marble to try it, and change it as often as you like. When you are happy, press Hand in. You can only hand in once a day.",
+          "Reaching the goal is worth 2000 points, minus 100 for every piece on the course and plus 250 for every star, but never less than 100. On a tie, whoever handed in first ranks higher. Pull down Leaderboard to see who is ahead. You need to be signed in to hand in."
+        ]
+      },
+      {
+        "h": "Levels",
+        "p": [
+          "Fifty courses to play alone, from easy to hard. Along the way come pillars and blocks to get past, stars you have to take in the same run, and a limited number of each piece. The number on a tool shows how many you have left. Clearing a level opens the next. Progress is saved on this device only."
         ]
       },
       {
@@ -117,15 +129,15 @@
     "faq": [
       {
         "q": "Do I need an account?",
-        "a": "Not to play solo. You need one for the leaderboard and for multiplayer."
+        "a": "Not to try the daily course. You need one to hand in and for multiplayer."
       },
       {
-        "q": "How many attempts do I get alone?",
-        "a": "As many as you like. What counts is the number of pieces in the solution."
+        "q": "How many attempts do I get?",
+        "a": "Try as often as you like, but you only hand in once a day."
       },
       {
         "q": "When is there a new course?",
-        "a": "The solo course changes at midnight Norwegian time. In multiplayer every match has its own course."
+        "a": "The daily match changes at midnight Norwegian time. In multiplayer every match has its own course."
       },
       {
         "q": "What if someone does not place in time?",

@@ -131,6 +131,7 @@ export const BOARDS = [
     table: 'chainroll_scores',
     match: 'username = ?1 COLLATE NOCASE',
     score: 'pieces',
+    lowerIsBetter: true,
     at: 'created_at',
   },
 ]
@@ -158,7 +159,7 @@ export async function boardSummary(env, username) {
   return Promise.all(
     boards.map(async (board) => {
       const row = await env.DB.prepare(
-        `SELECT COUNT(*) AS entries, MAX(${board.score}) AS best, MAX(${board.at}) AS lastAt
+        `SELECT COUNT(*) AS entries, ${board.lowerIsBetter ? 'MIN' : 'MAX'}(${board.score}) AS best, MAX(${board.at}) AS lastAt
          FROM ${board.table} WHERE ${board.match}`,
       )
         .bind(username)
