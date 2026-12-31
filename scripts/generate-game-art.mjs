@@ -308,10 +308,10 @@ const GAMES = [
   },
   {
     id: 12, file: 'ChainRoll', title: ['Chain', 'Roll'],
-    bg: '#2d6863', deep: '#1d4744', accent: '#ffc43d', ink: '#fff3d6', pattern: 'dots',
+    bg: '#7a5a8c', deep: '#4a3148', accent: '#ffc43d', ink: '#fff7ea', pattern: 'none',
     bannerOffsetY: -18,
-    genre: { no: 'Felles kulebane', en: 'Shared marble run' },
-    tagline: { no: 'Bygg videre. Få kula til mål.', en: 'Build on it. Reach the goal.' },
+    genre: { no: 'Kulebane', en: 'Marble run' },
+    tagline: { no: 'Færrest brikker, eller flest poeng.', en: 'Fewest pieces, or most points.' },
     art: () => chainRollArt(),
     glyph: () => chainRollGlyph(),
   },
@@ -1021,7 +1021,7 @@ function crackedArt(lang) {
   return out
 }
 
-// ---- ChainRoll: the pegboard wall, two wooden ramps, a spring and the red marble.
+// ---- ChainRoll: the game's evening harbour map, with a ramp, a spring, a fan and the red marble.
 
 function chainRollPieces() {
   const plank = (x1, y1, x2, y2, color) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${color}" stroke-width="20" stroke-linecap="round"/>`
@@ -1031,8 +1031,64 @@ function chainRollPieces() {
     + '<circle cx="90" cy="105" r="36" fill="#e5383b"/><circle cx="77" cy="92" r="11" fill="#ffd9da"/>'
 }
 
+// A window into the harbour map, with the pieces placed along one run.
 function chainRollArt() {
-  return g('transform="translate(8 -6)"', chainRollPieces())
+  const W = 500, H = 520, quay = 436
+  const walls = ['#c8665a', '#e0a458', '#f1e3c6', '#5f8f8b', '#8a6f9e', '#d98a6c']
+  const roofs = ['#5b3b4a', '#7a4a3a', '#3f4a66']
+  const poly = (points, fill) => `<polygon points="${points}" fill="${fill}"/>`
+  const rect = (x, y, w, h, fill, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`
+
+  let scene = rect(0, 0, W, H, 'url(#cr-sky)')
+  for (const [x, y, r, color] of [[392, 92, 26, '#e0a458'], [56, 250, 15, '#c8665a']]) {
+    scene += `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/><ellipse cx="${x}" cy="${y}" rx="${r * 0.42}" ry="${r}" fill="#fff" fill-opacity="0.35"/>`
+      + `<path d="M${x - r * 0.5} ${y + r * 0.85}L${x - 5} ${y + r * 1.6}M${x + r * 0.5} ${y + r * 0.85}L${x + 5} ${y + r * 1.6}" stroke="#5b3b4a" stroke-opacity="0.5"/>`
+      + rect(x - 7, y + r * 1.55, 14, 10, '#7a4a3a')
+  }
+  // Bunting across the top.
+  scene += '<path d="M0 22Q125 62 250 30T500 24" fill="none" stroke="#5b3b4a" stroke-opacity="0.45" stroke-width="2"/>'
+  for (let n = 0; n < 13; n++) {
+    const x = 16 + n * 39, y = [29, 37, 43, 43, 39, 33, 29, 23, 18, 16, 16, 19, 23][n]
+    scene += poly(`${x - 9},${y} ${x + 9},${y} ${x},${y + 19}`, walls[n % walls.length])
+  }
+  // Far shore and water.
+  for (let i = 0, x = 0; x < W; i++, x += 46) {
+    const top = 318 - [18, 40, 8, 30, 52, 22][i % 6]
+    scene += rect(x, top, 47, 340 - top, '#b9a3c4') + poly(`${x},${top} ${x + 23},${top - 20} ${x + 47},${top}`, '#b9a3c4')
+  }
+  scene += rect(0, 338, W, quay - 338, '#8fa9c4')
+  // The front row of houses.
+  for (let i = 0, x = -12; x < W; i++, x += 74) {
+    const w = 66, h = [78, 104, 62, 118, 86, 70, 96][i % 7], eaves = quay - h
+    scene += rect(x, eaves, w, h, walls[i % walls.length]) + poly(`${x - 5},${eaves + 2} ${x + w / 2},${eaves - 27} ${x + w + 5},${eaves + 2}`, roofs[i % roofs.length])
+    for (let row = 0; row * 28 + 30 < h; row++) {
+      for (let col = 0; col < 2; col++) scene += rect(x + 12 + col * 28, eaves + 11 + row * 28, 14, 16, (i + row * 3 + col) % 3 ? '#ffe7a8' : '#6b5274')
+    }
+  }
+  // Quay.
+  scene += rect(0, quay, W, H - quay, '#4a3148') + rect(0, quay, W, 18, '#b97a57')
+  for (let x = 20; x < W; x += 46) scene += rect(x, quay, 3, 18, '#4a3148')
+
+  const plank = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#d99a55" stroke-width="17" stroke-linecap="round"/><path d="M${x1} ${y1 - 4}L${x2} ${y2 - 4}" stroke="#f6cf9a" stroke-width="3" stroke-linecap="round"/>`
+  // The run: down the first ramp, off the spring, up into the fan's wind.
+  scene += '<path d="M218 196Q262 248 250 332Q300 214 372 238" fill="none" stroke="#0c2340" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 17"/>'
+  scene += '<path d="M52 158V196L196 196" fill="none" stroke="#8a5a32" stroke-width="6" stroke-linecap="round"/>' + plank(34, 138, 222, 214)
+  // Spring.
+  scene += '<path d="M224 348l20 9-20 9 20 9M268 348l20 9-20 9 20 9" fill="none" stroke="#0c2340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    + rect(206, 384, 100, 9, '#0c2340', 3) + rect(204, 332, 104, 17, '#ffc43d', 8)
+  // Fan and its wind.
+  scene += g('transform="translate(352 352) rotate(-55)"',
+    '<path d="M10-34Q90-52 180-52V52Q90 52 10 34Z" fill="url(#cr-wind)"/>',
+    '<path d="M34-22q30-9 58 0t50 0q14-4 12-13q-10-8-16 1M26 4q34-10 66 0t66 0M38 27q26-8 50 0t40 0q12 4 8 12q-8 6-13-2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    rect(-20, -13, 20, 26, '#0c2340', 6),
+    '<ellipse cx="6" cy="0" rx="7" ry="34" fill="#8fd6ff"/><ellipse cx="6" cy="0" rx="14" ry="44" fill="none" stroke="#0c2340" stroke-width="5"/><circle cx="6" cy="0" r="6" fill="#0c2340"/>')
+  scene += '<circle cx="66" cy="112" r="30" fill="#e5383b"/><circle cx="56" cy="102" r="9" fill="#ffd9da"/><circle cx="78" cy="120" r="6" fill="#8f1d22"/>'
+
+  return `<defs><clipPath id="cr-window"><rect width="${W}" height="${H}" rx="34"/></clipPath>
+<linearGradient id="cr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c2ea"/><stop offset="0.45" stop-color="#f6c9c4"/><stop offset="0.75" stop-color="#ffe1b5"/></linearGradient>
+<linearGradient id="cr-wind" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
+    + cardShadow(0, 0, W, H, 34) + g('clip-path="url(#cr-window)"', scene)
+    + `<rect width="${W}" height="${H}" rx="34" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="3"/>`
 }
 
 function chainRollGlyph() {
