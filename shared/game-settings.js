@@ -14,6 +14,7 @@ export const GAME_DEFAULTS = [
   ['hitline', 'Hitline', 'available', true],
   ['sipzone', 'SipZone', 'available', true],
   ['cracked', 'Cracked', 'available', false],
+  ['chainroll', 'ChainRoll', 'coming_soon', true],
 ].map(([game, title, availability, beta]) => ({ game, title, availability, beta }))
 
 export const AVAILABILITIES = ['available', 'coming_soon', 'unavailable']

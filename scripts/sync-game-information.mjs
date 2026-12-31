@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 
 const hub = fileURLToPath(new URL('..', import.meta.url))
-const roots = { fleetbot: 'FleetBot/battleship-frontend', hangbot: 'HangBot', scribblebot: 'ScribbleBot', atlasmaster: 'AtlasMaster', proportionpanic: 'ProportionPanic', pixelpanic: 'PixelPanic', erashuffle: 'EraShuffle', melodyrush: 'MelodyRush', hitline: 'Hitline', sipzone: 'SipZone', cracked: 'Cracked' }
+const roots = { fleetbot: 'FleetBot/battleship-frontend', hangbot: 'HangBot', scribblebot: 'ScribbleBot', atlasmaster: 'AtlasMaster', proportionpanic: 'ProportionPanic', pixelpanic: 'PixelPanic', erashuffle: 'EraShuffle', melodyrush: 'MelodyRush', hitline: 'Hitline', sipzone: 'SipZone', cracked: 'Cracked', chainroll: 'ChainRoll' }
 const guides = Object.fromEntries(await Promise.all(Object.keys(roots).map(async slug => [slug, JSON.parse(await readFile(resolve(hub, `src/content/guides/${slug}.json`), 'utf8'))])))
 const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const css = `/* Shared by the initial HTML and the running game. Scoped to avoid changing gameplay. */
