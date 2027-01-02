@@ -7,6 +7,25 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
     {
+        date: '02-01-2027',
+        title: 'Every game is faster and smoother',
+        release: '1.25.0',
+        changes: [
+            'Most games no longer jump around or flash in the wrong light or dark mode while they load',
+            'AtlasMaster: maps open much faster, above all the world map, and zooming is smoother',
+            'Cracked: no more stutter while a window such as the rules or your result is open. The page behind it is now darker instead of blurred',
+            'EraShuffle: the timer bar glides instead of moving once a second',
+            'FleetBot: battles and the front page run more smoothly, especially on slow devices',
+            'HangBot: the next word is fetched while you play, so new rounds usually start at once',
+            'Hitline: the next song is usually ready as soon as you continue in solo and party games, and song suggestions keep up better while you type',
+            'MelodyRush: songs start almost the moment you press play, longer clips included',
+            'Pixel Panic: pictures and answers come up faster, and the screen no longer flickers',
+            'Proportion Panic: the start page opens faster',
+            'ScribbleBot: opens in about half the time, and a solo game starts almost at once. In online rooms the drawing now moves smoothly, and if a room can’t be opened you see why',
+            'SipZone: cards slide smoothly when you play them, rooms open faster, and the next phase of Bussruta no longer shows up early',
+        ],
+    },
+    {
         date: '30-12-2026',
         title: 'Smoother movement, clearer glass and a shorter page on phones',
         release: '1.24.0',
